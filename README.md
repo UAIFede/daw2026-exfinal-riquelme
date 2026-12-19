@@ -85,7 +85,6 @@ memojuego/
 ├── README.md
 ├── .gitignore
 ├── css/
-│   ├── reset.css           Normalización de estilos
 │   └── estilos.css         Estilos del proyecto (Flexbox, variables, modo oscuro)
 ├── js/
 │   ├── almacenamiento.js   LocalStorage: ranking y preferencias
