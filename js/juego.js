@@ -57,6 +57,7 @@ var estadoJuego = {
     penalizacionErroresTotal: 0,
     segundos: 0,
     temporizador: null,
+    temporizadorError: null,
     temporizadorIniciado: false
 };
 
@@ -94,6 +95,11 @@ function crearCartas(nivel) {
 }
 
 function reiniciarEstado(nombre, nivel) {
+    if (estadoJuego.temporizadorError !== null) {
+        window.clearTimeout(estadoJuego.temporizadorError);
+        estadoJuego.temporizadorError = null;
+    }
+
     estadoJuego.nombreJugador = nombre;
     estadoJuego.nivel = nivel;
     estadoJuego.totalPares = PARES_POR_NIVEL[nivel];
@@ -256,7 +262,7 @@ function procesarError() {
     estadoJuego.puntaje = calcularPuntajeParcial();
     actualizarMarcador(estadoJuego);
 
-    window.setTimeout(ocultarCartasNoCoincidentes, 900);
+    estadoJuego.temporizadorError = window.setTimeout(ocultarCartasNoCoincidentes, 900);
 }
 
 function ocultarCartasNoCoincidentes() {
